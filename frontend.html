@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <h1>Criação de usuário</h1>
+      <input name type="text" placeholder="Nome do usuário" />
+      <input email type="email" placeholder="Informe o email" />
+      <input password type="password" placeholder="informe o password" />
+      <button criar>Criar</button>
+    </div>
+
+    <div class="container"></div>
+  </body>
+</html>
+
+<script>
+  const buscar = async () => {
+    let product = await fetch("http://localhost:3000/product", {
+      headers: {
+        "x-api-key": "3914201d10de28887e325b9e5cb451b1",
+      },
+    });
+
+    product = await product.json();
+
+    const container = document.querySelector(".container");
+
+    product.data.forEach((product) => {
+      container.insertAdjacentHTML(
+        "beforeend",
+        `
+            <div class="content">
+                <h1 class="product-name">${product.name}</h1>
+                <div class="product-info">
+                    <p>Cidade: ${product.city}</p>
+                    <p>uf: ${product.uf}</p>
+                </div>
+            </div>
+            `
+      );
+    });
+  };
+
+  buscar();
+
+  const criar = document.querySelector("[criar]");
+  criar.onclick = async () => {
+    const name = document.querySelector("[name-product]").value;
+    const email = document.querySelector("[email]").value;
+    const password = document.querySelector("[password]").value;
+
+    const body = {
+      name,
+      email,
+      password,
+    };
+
+    const product = await fetch("http://localhost:3000/user", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": "e835be2b847991f821f4114f2720d488",
+      },
+      body: JSON.stringify(body),
+    });
+
+    // Para ler a resposta:
+    const data = await product.json();
+    console.log(data);
+  };
+</script>
+
+<style>
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    margin: 20px;
+  }
+  .content {
+    padding: 20px;
+    margin: 20px;
+  }
+</style>
